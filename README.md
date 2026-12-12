@@ -32,6 +32,29 @@ If you want the backend baked into the bundle, set `NUVIO_SUPABASE_URL`,
 `.env.local` (for local deploys) or in Cloudflare's build environment variables.
 Leave them unset to enter a **Self-hosted** backend on the device instead.
 
+### Custom domain via DigitalPlat (optional)
+
+If you want a free custom domain instead of `*.workers.dev`, you can delegate a
+[DigitalPlat FreeDomain](https://dash.domain.digitalplat.org/) (such as
+`*.dpdns.org` or `*.qzz.io`) to Cloudflare:
+
+1. Register your domain in the DigitalPlat dashboard.
+2. In the Cloudflare dashboard (`dash.cloudflare.com`), go to **Domains** →
+   **Overview** → **+ Add domain**, enter your full DigitalPlat domain on the
+   **Free** plan, skip adding DNS records (**Continue to activation** → **Add
+   records later**), and copy the two Cloudflare nameservers shown (also listed
+   anytime under your domain's **Overview** or **DNS → Records**).
+3. Back in DigitalPlat, set those two Cloudflare nameserver hostnames on your
+   domain, then click **Check nameservers now** in Cloudflare and wait for the
+   zone to become **Active**.
+4. Attach the domain to your deployed `nuvio-web` Worker under **Compute** →
+   **Workers & Pages** → your Worker → **Domains** tab → **Custom Domains and
+   Routes** → **+ Add Domain** (Cloudflare creates the DNS record and SSL
+   certificate automatically).
+
+If you also deploy the companion Workers below, include this domain in their
+`ALLOWED_APP_HOSTS` or `EXTRA_APP_HOSTS`.
+
 ### Companion Workers (optional)
 
 The repository also includes two standalone Workers used by the web client:
